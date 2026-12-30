@@ -15,19 +15,19 @@
 
 1. In Neon, create a project and copy the **pooled** connection string. It ends with `sslmode=require`.
 2. In Vercel, import the GitHub repository.
-3. Set these for **Production**, marked as sensitive:
+3. Set these before the first deployment, marked as sensitive:
 
    | Variable | Value |
    |---|---|
    | `DATABASE_URL` | The Neon string |
    | `BETTER_AUTH_SECRET` | A new random value from `openssl rand -base64 32`. Do not reuse the local one |
-   | `BETTER_AUTH_URL` | `https://` and your domain, without a slash at the end |
+   | `BETTER_AUTH_URL` | Only for your own domain: `https://` and the domain, without a slash at the end. Without it, the app uses the production address that Vercel provides |
 
 4. Deploy. The build runs the migrations, adds missing content and then builds the app.
 5. Register your account on the site, then appoint yourself from your computer. In PowerShell: `$env:DATABASE_URL="<Neon string>"; npm run admin:grant -- you@example.com`
 6. Optional: set `RESEND_API_KEY` and `MAIL_FROM` for password reset. New accounts must then confirm their address.
 
-Do not give preview deployments the production database. Use a Neon branch, or leave `DATABASE_URL` unset for previews.
+`vercel.json` deploys only the `main` branch, because a preview build would run its migrations on the production database. If you want previews, give them their own Neon branch first. It also runs the app in Singapore (`sin1`), next to the database. Keep both in the same region.
 
 ## Check after each deployment
 
