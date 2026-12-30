@@ -2,6 +2,7 @@
   "name": "cyberlab-learning-platform",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "CyberLab: an interactive cybersecurity learning platform with safe, simulated labs.",
   "author": "Muhammad Ijlal Tauqir (https://github.com/ijlaltauqir)",

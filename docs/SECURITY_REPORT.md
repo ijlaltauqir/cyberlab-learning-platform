@@ -74,13 +74,14 @@ On 30 December 2026, at <https://cyberlab-learning-platform.vercel.app>:
 | Database connection | TLS with a verified certificate |
 | Registration and login | Work. The password is stored as an Argon2id hash |
 | Admin pages as a student | "This page does not exist", and the user list API answers `forbidden` |
+| Admin panel as an administrator | Opens after the role change, without a new login. The change is in the audit log |
 | Locked module as a student | Refused, with the missing prerequisites |
 | Knowledge check and lab task | Graded on the server, and the result is saved |
 | Client address | The visitor's own address reaches the app, which the rate limits need |
 
 ## Not tested
 
-On the live site: the admin panel, the attributes of the session cookie, the rate limits under real use, and console errors while signed in. These passed locally against a production build. Mail delivery, load, and use of the site by independent testers have not been tested anywhere.
+On the live site: editing content in the admin panel, the attributes of the session cookie, the rate limits under real use, and console errors while signed in. These passed locally against a production build. Mail delivery, load, and use of the site by independent testers have not been tested anywhere.
 
 ## Repeat it
 

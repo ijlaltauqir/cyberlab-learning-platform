@@ -89,4 +89,4 @@ TryHackMe, Hack The Box Academy, PortSwigger Web Security Academy, Cisco Network
 
 ## License
 
-No license has been chosen yet, so all rights are reserved for now.
+Released under the [MIT License](LICENSE).
