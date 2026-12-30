@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-ground: #0b0f14;
+  --color-panel: #111820;
+  --color-card: #17212b;
+  --color-raised: #1e2a36;
+  --color-line: #273442;
+  --color-edge: #3a4b5e;
+  --color-ink: #f1f5f9;
+  --color-soft: #c3cedb;
+  --color-muted: #94a3b8;
+  --color-accent: #20c997;
+  --color-accent-deep: #0e3b32;
+  --color-signal: #3b82f6;
+  --color-signal-text: #7eb0fb;
+  --color-warn: #f0b849;
+  --color-bad: #f2797b;
+  --font-display: "Red Hat Display Variable", system-ui, sans-serif;
+  --font-sans: "Red Hat Text Variable", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono Variable", ui-monospace, monospace;
+  --radius-control: 4px;
+  --radius-panel: 8px;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; font-size: 1rem; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; text-wrap: balance; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: var(--color-accent); color: var(--color-ground); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* Lesson typography. The measure stays near 70 characters. */
+@layer components {
+  .prose { max-width: 70ch; color: var(--color-soft); font-size: 1.0625rem; line-height: 1.7; }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose h2 { color: var(--color-ink); font-size: 1.5rem; margin-top: 2em; }
+  .prose h3 { color: var(--color-ink); font-size: 1.15rem; margin-top: 1.6em; }
+  .prose strong { color: var(--color-ink); font-weight: 650; }
+  .prose a { color: var(--color-signal-text); text-decoration: underline; text-underline-offset: 3px; }
+  .prose ul { list-style: disc; padding-left: 1.3em; }
+  .prose ol { list-style: decimal; padding-left: 1.5em; }
+  .prose li + li { margin-top: 0.35em; }
+  .prose li::marker { color: var(--color-muted); }
+  .prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-card); border-radius: 3px; padding: 0.1em 0.35em; color: var(--color-ink); overflow-wrap: anywhere; }
+  .prose pre { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: var(--radius-panel); padding: 1rem 1.15rem; overflow-x: auto; color: var(--color-ink); }
+  .prose blockquote { background: var(--color-card); border-radius: var(--radius-panel); padding: 0.9rem 1.15rem; color: var(--color-ink); }
+  .prose blockquote > * + * { margin-top: 0.4em; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose table { border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; min-width: 24rem; }
+  .prose th { text-align: left; color: var(--color-ink); font-weight: 650; border-bottom: 1px solid var(--color-edge); padding: 0.4rem 1.4rem 0.4rem 0; vertical-align: bottom; }
+  .prose td { border-bottom: 1px solid var(--color-line); padding: 0.5rem 1.4rem 0.5rem 0; vertical-align: top; }
+  .prose-tight { font-size: 0.975rem; line-height: 1.6; }
+
+  .field { width: 100%; background: var(--color-ground); border: 1px solid var(--color-edge); border-radius: var(--radius-control); padding: 0.55rem 0.75rem; color: var(--color-ink); font-size: 1rem; }
+  .field::placeholder { color: #7587a0; }
+  .field:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -1px; }
+  .field[aria-invalid="true"] { border-color: var(--color-bad); }
+  select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%), linear-gradient(135deg, var(--color-muted) 50%, transparent 50%); background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2rem; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .data-table th { text-align: left; font-weight: 600; color: var(--color-muted); padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--color-edge); white-space: nowrap; }
+  .data-table td { padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+}
