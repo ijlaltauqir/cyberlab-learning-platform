@@ -20,7 +20,7 @@ export function env() {
   const parsed = schema.safeParse(process.env);
   if (!parsed.success) {
     // Names only: never echo the values.
-    throw new Error(`Invalid environment: ${parsed.error.issues.map((i) => i.message).join("; ")}`);
+    throw new Error(`Invalid environment: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${process.env[String(i.path[0])] === undefined ? "is not set" : i.message}`).join("; ")}`);
   }
   const e = parsed.data;
   if (e.NODE_ENV === "production" && e.BETTER_AUTH_SECRET.startsWith("replace-with")) {

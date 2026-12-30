@@ -6,7 +6,7 @@
   "description": "CyberLab: an interactive cybersecurity learning platform with safe, simulated labs.",
   "author": "Muhammad Ijlal Tauqir (https://github.com/ijlaltauqir)",
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",
