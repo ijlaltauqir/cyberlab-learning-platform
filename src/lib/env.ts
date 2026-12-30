@@ -2,9 +2,17 @@ import { z } from "zod";
 
 const optional = z.string().trim().transform((v) => v || undefined).optional();
 
+/**
+ * Asks for a verified certificate by name. The driver verifies it for `sslmode=require` today, but its
+ * next major version will stop doing so.
+ */
+export function strictTls(url: string) {
+  return /[?&]uselibpqcompat=true\b/.test(url) ? url : url.replace(/([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|#|$)/, "$1verify-full");
+}
+
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
+  DATABASE_URL: z.string().min(1, "DATABASE_URL is required").transform(strictTls),
   BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),
   BETTER_AUTH_URL: optional,
   VERCEL_PROJECT_PRODUCTION_URL: optional,
