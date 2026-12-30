@@ -62,7 +62,7 @@ Prevented in the design: patterns that make a regular expression engine hang (th
 
 ## Checked on the live site
 
-On 30 December 2026, signed out, at <https://cyberlab-learning-platform.vercel.app>:
+On 30 December 2026, at <https://cyberlab-learning-platform.vercel.app>:
 
 | Check | Result |
 |---|---|
@@ -72,10 +72,15 @@ On 30 December 2026, signed out, at <https://cyberlab-learning-platform.vercel.a
 | `/.env` and `/.git/config` | Not found |
 | Simulator | `curl` and command substitution do nothing real |
 | Database connection | TLS with a verified certificate |
+| Registration and login | Work. The password is stored as an Argon2id hash |
+| Admin pages as a student | "This page does not exist", and the user list API answers `forbidden` |
+| Locked module as a student | Refused, with the missing prerequisites |
+| Knowledge check and lab task | Graded on the server, and the result is saved |
+| Client address | The visitor's own address reaches the app, which the rate limits need |
 
 ## Not tested
 
-On the live site: registration, the session cookie, progress, roles and address detection for the rate limits. These passed locally against a production build. Mail delivery, load, and use of the site by independent testers have not been tested anywhere.
+On the live site: the admin panel, the attributes of the session cookie, the rate limits under real use, and console errors while signed in. These passed locally against a production build. Mail delivery, load, and use of the site by independent testers have not been tested anywhere.
 
 ## Repeat it
 
