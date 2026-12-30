@@ -30,11 +30,15 @@ function complete(shell: Shell, text: string): { text: string; options: string[]
   return { text: common ? [...words.slice(0, -1), head + done].join(" ") : text, options };
 }
 
-export function Terminal({ config, intro, onTranscript, className, autoFocus }: { config: ShellConfig; intro?: string; onTranscript?: (lines: string[]) => void; className?: string; autoFocus?: boolean }) {
+export function Terminal({ config, intro, onTranscript, className, autoFocus, demo }: { config: ShellConfig; intro?: string; demo?: string[]; onTranscript?: (lines: string[]) => void; className?: string; autoFocus?: boolean }) {
   const [version, setVersion] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- a new version means a new machine
   const shell = useMemo(() => new Shell(config), [config, version]);
-  const [entries, setEntries] = useState<Entry[]>([]);
+  // Commands shown as already run. They only read, so they do not change the machine.
+  const [entries, setEntries] = useState<Entry[]>(() => {
+    const example = new Shell(config);
+    return (demo ?? []).map((command, i) => ({ id: -1 - i, prompt: example.prompt, line: command, output: example.run(command).output }));
+  });
   const [line, setLine] = useState("");
   const [prompt, setPrompt] = useState(() => new Shell(config).prompt);
   const [recall, setRecall] = useState<number | null>(null);

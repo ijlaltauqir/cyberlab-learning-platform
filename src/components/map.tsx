@@ -36,9 +36,36 @@ export function CurriculumMap({ nodes, linked = true }: { nodes: MapNode[]; link
   const { columns, pos, rows } = layout(nodes);
   const cols = columns.length;
   const height = rows * 112;
-  const cell = 100 / cols;
-  const nodeWidth = cell * 0.8;
+  const nodeWidth = 80 / cols;
+  const step = cols > 1 ? (100 - nodeWidth) / (cols - 1) : 0;
+  const gutter = step - nodeWidth;
   const links = nodes.flatMap((n) => n.requires.filter((r) => pos.has(r)).map((r) => ({ from: r, to: n.slug, lit: nodes.find((x) => x.slug === r)!.completed })));
+
+  // A link that skips a column travels through the free space between that column's nodes.
+  const lanes: { y: number; from: string }[] = [];
+  const lane = (from: string, x1: number, x2: number, y1: number, y2: number) => {
+    const blocked = nodes.filter((n) => pos.get(n.slug)!.x > x1 && pos.get(n.slug)!.x < x2).map((n) => pos.get(n.slug)!.y * 112);
+    let best = { y: 2, cost: Infinity };
+    for (let y = 2; y < height; y += 6) {
+      if (blocked.some((b) => Math.abs(b - y) < 50) || lanes.some((l) => l.from !== from && Math.abs(l.y - y) < 6)) continue;
+      const cost = Math.abs(y - y1) + Math.abs(y - y2) - (lanes.some((l) => l.from === from && l.y === y) ? 60 : 0);
+      if (cost < best.cost) best = { y, cost };
+    }
+    lanes.push({ y: best.y, from });
+    return best.y;
+  };
+  const route = (from: string, to: string) => {
+    const a = pos.get(from)!;
+    const b = pos.get(to)!;
+    const [y1, y2] = [a.y * 112, b.y * 112];
+    // Each source row bends at its own offset, so parallel links stay apart.
+    const bend = gutter * (0.3 + 0.13 * a.row);
+    const [start, end] = [a.x * step + nodeWidth, b.x * step];
+    if (b.x - a.x <= 1) return `M${start} ${y1}H${start + bend}V${y2}H${end}`;
+    const y = lane(from, a.x, b.x, y1, y2);
+    return `M${start} ${y1}H${start + bend}V${y}H${end - gutter + bend}V${y2}H${end}`;
+  };
+  const drawn = links.map((l) => ({ ...l, d: route(l.from, l.to) })).sort((a, b) => Number(a.lit) - Number(b.lit));
 
   const body = (n: MapNode) => (
     <>
@@ -56,20 +83,12 @@ export function CurriculumMap({ nodes, linked = true }: { nodes: MapNode[]; link
     <>
       <div className="relative hidden lg:block" style={{ height }}>
         <svg aria-hidden className="absolute inset-0 size-full" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none">
-          {links.sort((a, b) => Number(a.lit) - Number(b.lit)).map(({ from, to, lit }) => {
-            const a = pos.get(from)!;
-            const b = pos.get(to)!;
-            const [x1, x2] = [a.x * cell + nodeWidth, b.x * cell];
-            const [y1, y2] = [a.y * 112, b.y * 112];
-            // Each source row bends at its own offset, so parallel links stay apart.
-            const mid = x2 - (cell - nodeWidth) * (0.35 + 0.18 * a.row);
-            return <path key={`${from}-${to}`} d={`M${x1} ${y1}H${mid}V${y2}H${x2}`} fill="none" stroke={lit ? "var(--color-accent)" : "var(--color-edge)"} strokeWidth={lit ? 2 : 1.5} vectorEffect="non-scaling-stroke" />;
-          })}
+          {drawn.map(({ from, to, lit, d }) => <path key={`${from}-${to}`} d={d} fill="none" stroke={lit ? "var(--color-accent)" : "var(--color-edge)"} strokeWidth={lit ? 2 : 1.5} vectorEffect="non-scaling-stroke" />)}
         </svg>
         <ul>
           {nodes.map((n) => {
             const p = pos.get(n.slug)!;
-            return <li key={n.slug} className="absolute -translate-y-1/2" style={{ left: `${p.x * cell}%`, top: p.y * 112, width: `${nodeWidth}%` }}>{item(n)}</li>;
+            return <li key={n.slug} className="absolute -translate-y-1/2" style={{ left: `${p.x * step}%`, top: p.y * 112, width: `${nodeWidth}%` }}>{item(n)}</li>;
           })}
         </ul>
       </div>

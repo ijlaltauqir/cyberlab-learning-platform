@@ -23,7 +23,7 @@ export default async function Landing() {
           </div>
         </div>
         <div>
-          <Terminal config={machine.shell} intro={"This is a working simulator, not a video. Try:\n  ls -la\n  ss -tulpn\n  grep Failed /var/log/auth.log"} className="h-[25rem] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]" />
+          <Terminal config={machine.shell} demo={["grep Failed /var/log/auth.log", "ss -tulpn"]} intro="This is a working simulator. Type a command, or start with help." className="h-[25rem] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]" />
           <p className="mt-3 text-sm text-muted">It runs entirely in your browser, on an imaginary machine. There is no real shell behind it.</p>
         </div>
       </section>

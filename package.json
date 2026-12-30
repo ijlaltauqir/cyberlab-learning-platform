@@ -22,6 +22,7 @@
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "screenshots": "tsx scripts/screenshots.ts",
     "audit:deps": "npm audit --omit=dev"
   },
   "dependencies": {

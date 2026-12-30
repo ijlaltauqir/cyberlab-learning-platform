@@ -5,7 +5,7 @@ import { cx, duration, LevelTag, Meter, PageHead } from "@/components/ui";
 import { requireUser } from "@/lib/auth/session";
 import { listLabs } from "@/lib/services/labs";
 
-export const metadata: Metadata = { title: "Challenges" };
+export const metadata: Metadata = { title: "Labs and challenges" };
 
 export default async function Challenges() {
   const user = await requireUser();
@@ -24,9 +24,9 @@ export default async function Challenges() {
   );
   return (
     <>
-      <PageHead title="Challenges">Optional cases with less guidance. They do not count towards a module, but some achievements need them.</PageHead>
-      {list(all.filter((l) => l.challenge))}
-      <section aria-labelledby="labs-title" className="mt-14"><h2 id="labs-title" className="border-b border-edge pb-3 text-2xl">All module labs</h2>{list(all.filter((l) => !l.challenge))}</section>
+      <PageHead title="Labs and challenges">Everything here runs in a simulator and is checked on the server.</PageHead>
+      <section aria-labelledby="ch-title"><h2 id="ch-title" className="border-b border-edge pb-3 text-2xl">Challenges</h2><p className="mt-3 max-w-2xl text-muted">Optional cases with less guidance. They do not count towards a module, but some achievements need them.</p>{list(all.filter((l) => l.challenge))}</section>
+      <section aria-labelledby="labs-title" className="mt-14"><h2 id="labs-title" className="border-b border-edge pb-3 text-2xl">Module labs</h2>{list(all.filter((l) => !l.challenge))}</section>
     </>
   );
 }

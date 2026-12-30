@@ -1,8 +1,9 @@
 import type { Instrumentation } from "next";
+import { safeMessage } from "@/lib/security/safe-error";
 
 /** Records unhandled server errors without request bodies, headers or user details. */
 export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
-  const message = (error instanceof Error ? error.message : "unknown").slice(0, 300);
+  const message = safeMessage(error);
   const digest = typeof error === "object" && error && "digest" in error ? String(error.digest) : null;
   console.error(JSON.stringify({ level: "error", event: "unhandled", route: context.routePath, method: request.method, digest, message }));
   if (process.env.NEXT_RUNTIME !== "nodejs") return;

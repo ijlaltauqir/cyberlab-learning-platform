@@ -86,6 +86,9 @@ function build() {
     disabledPaths: ["/update-user", "/change-email", "/update-session"],
     advanced: {
       cookiePrefix: "cyberlab",
+      // Explicit on purpose: the library disables both checks by itself when a TEST variable is set.
+      disableCSRFCheck: false,
+      disableOriginCheck: false,
       useSecureCookies: secure,
       defaultCookieAttributes: { httpOnly: true, sameSite: "lax", secure, path: "/" },
       // Vercel sets x-real-ip itself, so a client cannot spoof it there.

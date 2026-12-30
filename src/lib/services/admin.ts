@@ -136,15 +136,17 @@ export const remove = (actor: Viewer, kind: Deletable, id: number) =>
   });
 
 /* ---------- People ---------- */
+// In a single-table select the query builder writes columns without their table, which is ambiguous
+// inside a subquery. The outer column is therefore spelled out in the subqueries below.
 export async function listUsers(search: string, page: number) {
   const s = schema;
   const where = search ? or(ilike(s.user.name, `%${escapeLike(search)}%`), ilike(s.user.email, `%${escapeLike(search)}%`)) : undefined;
   const [rows, [total]] = await Promise.all([
     db.select({
       id: s.user.id, name: s.user.name, email: s.user.email, role: s.user.role, createdAt: s.user.createdAt,
-      xp: sql<number>`(select coalesce(sum(amount), 0)::int from xp_event where user_id = ${s.user.id})`,
-      modules: sql<number>`(select count(*)::int from module_completion where user_id = ${s.user.id})`,
-      lastActive: sql<string | null>`(select max(day)::text from daily_activity where user_id = ${s.user.id})`,
+      xp: sql<number>`(select coalesce(sum(amount), 0)::int from xp_event where user_id = "user"."id")`,
+      modules: sql<number>`(select count(*)::int from module_completion where user_id = "user"."id")`,
+      lastActive: sql<string | null>`(select max(day)::text from daily_activity where user_id = "user"."id")`,
     }).from(s.user).where(where).orderBy(desc(s.user.createdAt)).limit(PAGE).offset((page - 1) * PAGE),
     db.select({ n: count() }).from(s.user).where(where),
   ]);
@@ -200,9 +202,9 @@ export async function getOverview() {
     db.select({ day: s.dailyActivity.day, learners: count(), lessons: sql<number>`sum(${s.dailyActivity.lessons})::int`, tasks: sql<number>`sum(${s.dailyActivity.tasks})::int` }).from(s.dailyActivity).where(gte(s.dailyActivity.day, since)).groupBy(s.dailyActivity.day).orderBy(asc(s.dailyActivity.day)),
     db.select({
       id: s.module.id, title: s.module.title, slug: s.module.slug,
-      started: sql<number>`(select count(distinct lp.user_id)::int from lesson_progress lp join lesson l on l.id = lp.lesson_id where l.module_id = ${s.module.id})`,
-      completed: sql<number>`(select count(*)::int from module_completion mc where mc.module_id = ${s.module.id})`,
-      averageFinal: sql<number | null>`(select round(avg(a.score_percent))::int from quiz_attempt a join quiz q on q.id = a.quiz_id where q.module_id = ${s.module.id} and q.kind = 'final')`,
+      started: sql<number>`(select count(distinct lp.user_id)::int from lesson_progress lp join lesson l on l.id = lp.lesson_id where l.module_id = "module"."id")`,
+      completed: sql<number>`(select count(*)::int from module_completion mc where mc.module_id = "module"."id")`,
+      averageFinal: sql<number | null>`(select round(avg(a.score_percent))::int from quiz_attempt a join quiz q on q.id = a.quiz_id where q.module_id = "module"."id" and q.kind = 'final')`,
     }).from(s.module).orderBy(asc(s.module.position)),
   ]);
   return { users, active, completions, openIssues, errors, days, perModule };

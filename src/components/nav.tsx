@@ -9,7 +9,7 @@ import { cx } from "./ui";
 
 const MAIN = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }, { href: "/paths", label: "Learning paths", icon: Route }, { href: "/courses", label: "Courses", icon: BookOpen },
-  { href: "/terminal", label: "Terminal", icon: SquareTerminal }, { href: "/challenges", label: "Challenges", icon: Compass },
+  { href: "/terminal", label: "Terminal", icon: SquareTerminal }, { href: "/challenges", label: "Labs and challenges", icon: Compass },
 ];
 const OWN = [{ href: "/progress", label: "Progress", icon: BarChart3 }, { href: "/achievements", label: "Achievements", icon: Award }, { href: "/bookmarks", label: "Bookmarks", icon: Bookmark }];
 
@@ -39,7 +39,7 @@ export function SideNav({ staff, name }: { staff: boolean; name: string }) {
       <nav aria-label="Account" className="mt-auto border-t border-line pt-4">
         {staff ? <Items items={[{ href: "/admin", label: "Administration", icon: ShieldCheck }]} path={path} /> : null}
         <Link href="/profile" aria-current={path === "/profile" ? "page" : undefined} className={cx("flex min-h-10 items-center gap-3 rounded-control px-3 text-[0.95rem] font-medium", path === "/profile" ? "bg-card text-ink" : "text-muted hover:bg-panel hover:text-ink")}>
-          <span aria-hidden className="flex size-[1.35rem] items-center justify-center rounded-full bg-signal text-xs font-bold text-white">{name.trim()[0]?.toUpperCase()}</span><span className="truncate">{name}</span>
+          <span aria-hidden className="flex size-[1.35rem] items-center justify-center rounded-full bg-signal-text text-xs font-bold text-ground">{name.trim()[0]?.toUpperCase()}</span><span className="truncate">{name}</span>
         </Link>
         <Items items={[{ href: "/settings", label: "Settings", icon: Settings }]} path={path} />
         <button type="button" onClick={signOut} className="flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-[0.95rem] font-medium text-muted hover:bg-panel hover:text-ink"><LogOut aria-hidden className="size-[1.1rem]" />Sign out</button>

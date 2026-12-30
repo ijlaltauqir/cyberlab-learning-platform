@@ -5,6 +5,7 @@ import { can, type Permission } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 import { consume, type LimitRule } from "@/lib/security/rate-limit";
+import { safeMessage } from "@/lib/security/safe-error";
 import { ApiError } from "./errors";
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -89,16 +90,17 @@ export function route<B extends ZodType, P extends ZodType, Q extends ZodType>(
       if (!session) throw new ApiError(401, "unauthenticated", "Sign in to continue.");
       const user = session.user as unknown as SessionUser;
 
-      if (options.permission && !can(user.role, options.permission)) {
-        throw new ApiError(403, "forbidden", "Your role does not allow this.");
-      }
-
       const limit = options.limit ?? { name: "api", window: 60, max: 120 };
       const usage = await consume(`${limit.name}:${user.id}`, limit);
       if (!usage.allowed) {
         throw new ApiError(429, "rate_limited", "Too many requests. Wait a moment and try again.", {
           "Retry-After": String(usage.retryAfter),
         });
+      }
+
+      // Checked after the limit, so probing for permitted endpoints is throttled too.
+      if (options.permission && !can(user.role, options.permission)) {
+        throw new ApiError(403, "forbidden", "Your role does not allow this.");
       }
 
       const params = parse(options.params, await segment.params);
@@ -115,7 +117,7 @@ export function route<B extends ZodType, P extends ZodType, Q extends ZodType>(
           event: "api_error",
           id,
           path: new URL(request.url).pathname,
-          message: error instanceof Error ? error.message.slice(0, 300) : "unknown",
+          message: safeMessage(error),
         }),
       );
       return errorResponse(500, "server_error", `Something failed on our side. Reference: ${id}`);
