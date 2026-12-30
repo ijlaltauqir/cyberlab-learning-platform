@@ -20,6 +20,23 @@ test("no page scrolls sideways or logs an error", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("narrow phones and mid-sized windows fit their content", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Sets its own window sizes.");
+  test.setTimeout(150_000);
+  await register(page);
+  for (const width of [320, 375, 1024, 1150, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/dashboard", "/terminal", "/courses", "/labs/linux-first-steps", "/progress", "/settings"]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(extra, `${path} is ${extra}px too wide at ${width}px`).toBeLessThanOrEqual(0);
+      // Titles and lock icons must stay inside their card on the curriculum map.
+      const spilled = await page.locator("main a[href^='/modules/']").evaluateAll((cards) => cards.filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => c.textContent));
+      expect(spilled, `cards at ${width}px`).toEqual([]);
+    }
+  }
+});
+
 test("security headers are present on pages", async ({ request }) => {
   const a = await request.get("/");
   const b = await request.get("/");

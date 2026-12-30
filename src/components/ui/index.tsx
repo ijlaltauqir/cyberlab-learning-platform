@@ -68,7 +68,7 @@ export function Notice({ tone = "info", children, className }: { tone?: "info" |
 export function PageHead({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div className="max-w-2xl">
+      <div className="min-w-0 max-w-2xl break-words">
         <h1 className="text-[1.75rem] sm:text-[2rem]">{title}</h1>
         {children ? <div className="mt-2 text-muted">{children}</div> : null}
       </div>

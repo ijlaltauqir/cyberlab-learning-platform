@@ -79,9 +79,10 @@ export function CurriculumMap({ nodes, linked = true }: { nodes: MapNode[]; link
   const box = (n: MapNode) => cx("block rounded-panel border px-3 py-2.5", n.completed ? "border-accent/70 bg-accent-deep/60" : n.unlocked ? "border-edge bg-card" : "border-line bg-panel text-soft", linked && "hover:border-accent");
   const item = (n: MapNode) => (linked ? <Link href={`/modules/${n.slug}`} className={box(n)}>{body(n)}</Link> : <div className={box(n)}>{body(n)}</div>);
 
+  // The switch depends on the space around the map, not the window: the dashboard has a sidebar.
   return (
-    <>
-      <div className="relative hidden lg:block" style={{ height }}>
+    <div className="@container">
+      <div className="relative hidden @4xl:block" style={{ height }}>
         <svg aria-hidden className="absolute inset-0 size-full" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none">
           {drawn.map(({ from, to, lit, d }) => <path key={`${from}-${to}`} d={d} fill="none" stroke={lit ? "var(--color-accent)" : "var(--color-edge)"} strokeWidth={lit ? 2 : 1.5} vectorEffect="non-scaling-stroke" />)}
         </svg>
@@ -92,13 +93,13 @@ export function CurriculumMap({ nodes, linked = true }: { nodes: MapNode[]; link
           })}
         </ul>
       </div>
-      <ol className="space-y-2 lg:hidden">
+      <ol className="space-y-2 @4xl:hidden">
         {columns.flat().map((n) => (
           <li key={n.slug} style={{ marginLeft: `${Math.min(pos.get(n.slug)!.x, 4) * 0.75}rem` }}>
             {item(n)}
           </li>
         ))}
       </ol>
-    </>
+    </div>
   );
 }

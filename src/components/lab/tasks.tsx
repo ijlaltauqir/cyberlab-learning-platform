@@ -34,7 +34,7 @@ export function TaskCard({ view, onSubmit, onHint }: { view: TaskView; onSubmit:
       <div className="flex gap-3">
         <span aria-hidden className={cx("mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-sm font-bold", solved ? "border-accent bg-accent text-ground" : "border-edge text-muted")}>{solved ? <Check className="size-3.5" strokeWidth={3.5} /> : index + 1}</span>
         <div className="min-w-0 flex-1">
-          <p id={`${id}-q`} className="font-medium">{solved ? <span className="sr-only">Solved: </span> : null}{task.prompt}</p>
+          <p id={`${id}-q`} className="font-medium">{solved ? <span className="sr-only">Solved: </span> : null}<Inline text={task.prompt} /></p>
           {solved ? (explanation ? <p className="mt-2 text-[0.95rem] text-soft"><Inline text={explanation} /></p> : null) : (
             <form className="mt-3 space-y-3" onSubmit={(e) => { e.preventDefault(); submit(); }}>
               {task.kind === "answer" ? <input aria-labelledby={`${id}-q`} className="field font-mono" value={text} onChange={(e) => setText(e.target.value)} placeholder={task.placeholder} maxLength={200} autoComplete="off" autoCapitalize="none" spellCheck={false} /> : null}

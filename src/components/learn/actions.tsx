@@ -9,19 +9,23 @@ import { Button, cx, Field, Notice } from "@/components/ui";
 export function BookmarkButton({ lessonId, initial }: { lessonId: number; initial: boolean }) {
   const [on, setOn] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  // "Bookmarked" appears once the server has saved it, and leaving the page does not cancel the request.
   const toggle = async () => {
-    setOn(!on);
+    setBusy(true);
     setError(null);
     try {
-      await api(`/lessons/${lessonId}/bookmark`, { method: on ? "DELETE" : "PUT" });
+      await api(`/lessons/${lessonId}/bookmark`, { method: on ? "DELETE" : "PUT", keepalive: true });
+      setOn(!on);
     } catch (e) {
-      setOn(on);
       setError(messageOf(e));
+    } finally {
+      setBusy(false);
     }
   };
   return (
     <>
-      <Button look="quiet" aria-pressed={on} onClick={toggle}><Bookmark aria-hidden className={cx("size-4", on && "fill-accent text-accent")} />{on ? "Bookmarked" : "Bookmark"}</Button>
+      <Button look="quiet" aria-pressed={on} onClick={toggle} disabled={busy}><Bookmark aria-hidden className={cx("size-4", on && "fill-accent text-accent")} />{on ? "Bookmarked" : "Bookmark"}</Button>
       {error ? <span role="alert" className="text-sm text-bad">{error}</span> : null}
     </>
   );

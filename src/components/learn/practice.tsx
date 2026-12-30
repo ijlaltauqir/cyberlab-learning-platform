@@ -14,7 +14,7 @@ export function Practice({ machines, commands, initialQuery }: { machines: { id:
   const shown = commands.filter((c) => c.system.toLowerCase() === active && (!q || `${c.name} ${c.summary} ${c.group} ${c.examples.map((e) => e.join(" ")).join(" ")}`.toLowerCase().includes(q)));
   const groups = [...new Set(shown.map((c) => c.group))];
   return (
-    <div className="grid gap-8 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div className="xl:sticky xl:top-20 xl:self-start">
         <div role="tablist" aria-label="Practice machine" className="mb-3 flex gap-1">
           {machines.map((m) => <button key={m.id} role="tab" aria-selected={active === m.id} onClick={() => setActive(m.id)} className={cx("min-h-10 rounded-control px-4 text-[0.95rem] font-semibold", active === m.id ? "bg-card text-ink" : "text-muted hover:text-ink")}>{m.title}</button>)}
