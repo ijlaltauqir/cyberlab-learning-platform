@@ -98,7 +98,7 @@ export const foundationLabs: Lab[] = [
       aliases: { "ip.addr": ["ip.src", "ip.dst"], "tcp.port": ["srcport", "dstport"], "udp.port": ["srcport", "dstport"], "tcp.dstport": ["dstport"], "tcp.srcport": ["srcport"], "tcp.flags": ["flags"], "frame.number": ["no"], "dns.qry.name": ["query"], "frame.len": ["length"] },
       columns: [
         { key: "no", label: "No." }, { key: "time", label: "Time" }, { key: "ip.src", label: "Source" }, { key: "ip.dst", label: "Destination" },
-        { key: "protocol", label: "Protocol" }, { key: "srcport", label: "Src port" }, { key: "dstport", label: "Dst port" }, { key: "flags", label: "Flags" }, { key: "length", label: "Length" }, { key: "query", label: "Query" }, { key: "info", label: "Info", wide: true },
+        { key: "protocol", label: "Protocol" }, { key: "info", label: "Info", wide: true }, { key: "srcport", label: "Src port" }, { key: "dstport", label: "Dst port" }, { key: "flags", label: "Flags" }, { key: "length", label: "Length" }, { key: "query", label: "Query" },
       ],
     }],
     tasks: [
