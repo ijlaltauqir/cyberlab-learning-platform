@@ -2,6 +2,8 @@
 
 A cybersecurity learning platform with lessons, simulated labs and graded investigations, from the first shell command to security engineering.
 
+**Live site: [cyberlab-learning-platform.vercel.app](https://cyberlab-learning-platform.vercel.app)**
+
 ![Landing page with the working terminal simulator](docs/screenshots/landing.png)
 
 CyberLab teaches by checking what you do. You read a short lesson, pass a knowledge check, then repair a server, trace an intruder through logs, or break and fix a toy web application. The next modules open when the ones before them are complete.

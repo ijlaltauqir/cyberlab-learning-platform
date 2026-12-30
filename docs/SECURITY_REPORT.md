@@ -60,9 +60,22 @@ Prevented in the design: patterns that make a regular expression engine hang (th
 | Volume attacks | Belongs in front of the application | Use the hosting platform's protection |
 | The audit log can be changed by someone with database access | The app has no function for it, but the database role does | Use the restricted role in [DEPLOYMENT.md](DEPLOYMENT.md) |
 
+## Checked on the live site
+
+On 30 December 2026, signed out, at <https://cyberlab-learning-platform.vercel.app>:
+
+| Check | Result |
+|---|---|
+| Security headers | CSP with a nonce, HSTS for two years, `nosniff`, `DENY` for framing, referrer, permissions and cross-origin policies |
+| Dashboard, admin and lab pages without a session | Sent to the login page |
+| User list, data export and search API without a session | Refused, `unauthenticated` |
+| `/.env` and `/.git/config` | Not found |
+| Simulator | `curl` and command substitution do nothing real |
+| Database connection | TLS with a verified certificate |
+
 ## Not tested
 
-The live deployment (headers, cookies, database access and address detection must be checked there), mail delivery, load, and use of the site by independent testers.
+On the live site: registration, the session cookie, progress, roles and address detection for the rate limits. These passed locally against a production build. Mail delivery, load, and use of the site by independent testers have not been tested anywhere.
 
 ## Repeat it
 
